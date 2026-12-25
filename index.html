@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ff7500">
+<title>Merry Christmas and happy birthday, Dad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2313294b'/%3E%3Cpath d='M17 4q9 10 10 18H17z' fill='%23fbf4e4'/%3E%3Cpath d='M15 7Q8 15 5 22h10z' fill='%23ff7a1a'/%3E%3C/svg%3E">
+<style>
+:root{--orange:#ff7500;--deep:#d95a00;--sun:#ffc04d;--navy:#0f2547;--blue:#1c4377;--cream:#fff3df;--white:#fffdf8;--red:#ae1c28;--dutch:#21468b;--green:#1f7a4a;
+  --out:cubic-bezier(.22,1,.36,1);--side:max(20px,calc(50% - 260px))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:var(--orange);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--orange);color:var(--navy);font:500 20px/1.4 "Avenir Next",Avenir,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
+h1,h2,p,ol{margin:0;padding:0}
+h1{font:500 28px/1.16 Futura,"Avenir Next",Avenir,system-ui,sans-serif;outline:0;text-wrap:balance}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;transition:transform .16s var(--out),background-color .16s,opacity .16s}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+svg{display:block;overflow:visible}
+
+/* Frame: orange sky, moving water, navy sea */
+#app{position:relative;isolation:isolate;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+main{flex:1;display:flex;flex-direction:column}
+.sky{padding:4px var(--side) 0;position:relative}
+.deep{flex:1;background:var(--navy);color:var(--cream);padding:12px var(--side) max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden}
+.where{font-size:18px;font-weight:600;margin-bottom:8px;text-wrap:balance}
+.next{display:block;width:100%;min-height:60px;border-radius:12px;background:var(--orange);color:var(--navy);font-size:22px;font-weight:600}
+.next:active{background:var(--sun)}
+.deep .next{margin-top:auto;animation:pop .5s var(--out) both}
+.plain{min-height:48px;font-size:18px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+
+header{display:flex;justify-content:space-between;align-items:center;padding:8px var(--side);min-height:56px}
+.letters{display:flex;gap:12px;font-weight:600;font-size:20px;line-height:1}
+.letters span{display:flex;align-items:center;gap:4px}
+.flag,.none{display:block;width:24px;height:24px;border:2px solid var(--navy);border-radius:2px;flex:none}
+.none{border-style:dashed;opacity:.5}
+.letters .new .flag{animation:hoist 1s .7s var(--out) both}
+.over{min-height:44px;font-size:18px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.G{background:repeating-linear-gradient(90deg,#f6c02d 0 16.67%,#20509e 0 33.34%)}
+.U{background:conic-gradient(#fff 25%,#d23a2e 0 50%,#fff 0 75%,#d23a2e 0)}
+.L{background:conic-gradient(#1b1b1b 25%,#f6c02d 0 50%,#1b1b1b 0 75%,#f6c02d 0)}
+.C{background:linear-gradient(#20509e 20%,#fff 0 40%,#d23a2e 0 60%,#fff 0 80%,#20509e 0)}
+.H{background:linear-gradient(90deg,#fff 50%,#d23a2e 0)}
+
+.sea{position:relative;height:68px;overflow:hidden;pointer-events:none;flex:none}
+.sea::before,.sea::after,.panel::before{content:"";position:absolute;left:0;bottom:-1px;width:calc(100% + 120px);height:24px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24'%3E%3Cpath d='M0 10Q30-4 60 10T120 10V24H0Z' fill='%230f2547'/%3E%3C/svg%3E") repeat-x;animation:drift 5s linear infinite}
+.sea::before{bottom:4px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24'%3E%3Cpath d='M0 10Q30-4 60 10T120 10V24H0Z' fill='%231c4377'/%3E%3C/svg%3E");animation:drift 8s linear infinite reverse}
+.boat{position:absolute;left:0;bottom:8px;width:calc(100% - 56px);transform:translateX(var(--b));animation:sail 1.8s .1s var(--out) both}
+.boat svg{width:56px;height:56px}
+.rock{transform-box:fill-box;transform-origin:50% 90%;animation:rock 3.2s ease-in-out infinite alternate}
+.boat svg{transform-origin:50% 90%;animation:rock 2.6s ease-in-out infinite alternate}
+
+.rays{position:absolute;inset:0;overflow:hidden;z-index:-1}
+.rays::before{content:"";position:absolute;left:calc(50% - 200px);top:calc(36% - 200px);width:400px;height:400px;border-radius:50%;transform:scale(4);
+  background:repeating-conic-gradient(#ff8a1f 0 9.6deg,#ff7500 10.4deg 19.6deg,#ff8a1f 20deg);animation:turn 90s linear infinite}
+
+.w{display:inline-block;animation:rise .6s calc(var(--d,0s) + var(--i)*45ms) var(--out) both}
+
+/* Start */
+.bunting{display:block;width:100%;height:48px}
+.bunting path{transform-box:fill-box;transform-origin:50% 0}
+.bunting .tri{animation:sway 1.8s calc(var(--i)*-.37s) ease-in-out infinite alternate}
+.start .sky{padding-top:0}
+.start .bunting{width:100vw;margin-left:calc(50% - 50vw);margin-bottom:16px}
+.start h1{font-size:40px;line-height:1.08}
+.start .sky p{font-size:22px;margin-top:12px;animation:rise .6s .6s var(--out) both}
+.scene{flex:1;min-height:180px;position:relative;margin-top:8px}
+.scene svg.view{position:absolute;inset:0;width:100%;height:100%}
+.start .sea{height:36px;margin-top:-28px}
+.start .deep{flex:none;position:relative}
+.sun{animation:sunrise 1.6s var(--out) both}
+.blades{transform-origin:318px 92px;animation:turn 14s linear infinite}
+.houses{animation:rise .9s .3s var(--out) both}
+.gull{animation:fly 26s linear infinite}
+.lit{animation:lit 5s calc(var(--i)*-1.3s) ease-in-out infinite alternate}
+.enter{animation:enter 2.2s .2s var(--out) both}
+
+/* Questions */
+.ask h1{min-height:64px}
+.ask .sea{height:60px}
+.opts{display:grid;gap:12px;flex:1;max-height:332px;grid-auto-rows:1fr}
+.ask .go[hidden]{display:block!important;visibility:hidden}
+.opt{min-height:56px;border-radius:12px;background:var(--cream);color:var(--navy);font-size:22px;line-height:1.2;text-align:left;padding:8px 20px;animation:slide .5s calc(.12s + var(--i)*70ms) var(--out) both}
+.opt:nth-child(odd){--x:-60px}
+.opt:nth-child(even){--x:60px}
+.opt:active{background:var(--sun)}
+.opt.no{background:var(--blue);color:#c6d3e6;text-decoration:line-through;animation:shake .45s ease both}
+.opt.yes{background:var(--green);color:#fff;animation:right .6s var(--out) both}
+.say{min-height:28px;margin:8px 0;font-weight:600;color:var(--sun)}
+
+/* Gifts */
+.gift .sky,.gift .mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px}
+.gift .sky{--d:.35s}
+.gift h1{font-size:30px}
+.gift .deep{flex:none}
+.art{width:min(100%,340px);height:auto;max-height:40vh;animation:out .7s var(--out) both}
+.wrapped{width:100%;display:grid;justify-items:center;cursor:pointer}
+.wrapped .art{animation:none}
+.box{transform-box:fill-box;transform-origin:50% 100%;animation:wiggle 2.8s 1.2s ease-in-out infinite}
+.lid{transform-box:fill-box;transform-origin:100% 100%;transition:transform .6s var(--out),opacity .25s .35s}
+.opening .box{animation:squash .6s var(--out) both}
+.opening .lid{transform:translate(50px,-150px) rotate(38deg);opacity:0}
+.digital{background:var(--navy);border-radius:14px;padding:4px 4px 0;animation:out .7s var(--out) both}
+.digital .frame{animation:none;border-width:6px;display:block}
+.digital .photo{animation:wake 1.1s .8s ease-out both}
+.digital p{height:30px;color:var(--cream);font-size:18px;font-weight:600;line-height:26px;animation:wake .5s .5s both}
+.belt{animation:belt 2.4s linear infinite}
+.won{display:flex;align-items:center;gap:12px;font-size:20px;animation:rise .6s 1.5s var(--out) both}
+.won .flag{width:36px;height:36px;animation:wave 1.6s ease-in-out infinite alternate}
+.wipe{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden;display:grid}
+.wipe i{animation:wipe .9s calc(var(--i)*90ms) cubic-bezier(.7,0,.3,1) both}
+.drop{animation:drop .9s calc(.55s + var(--i)*70ms) linear both}
+.left{animation:slide .8s .6s var(--out) both;--x:-160px}
+.rightin{animation:slide .8s .7s var(--out) both;--x:160px}
+.fill{transform-box:fill-box;transform-origin:50% 100%;animation:fill 1.8s .8s ease-out both}
+.foam circle{transform-box:fill-box;transform-origin:center;animation:puff .5s calc(2.3s + var(--i)*60ms) var(--out) both}
+.bub{animation:bub 2.4s calc(2.4s + var(--i)*.45s) ease-in infinite backwards}
+.cloth{transform-box:fill-box;transform-origin:0 50%;animation:cloth 1.1s ease-in-out infinite alternate}
+.roll{animation:roll 2.6s .9s cubic-bezier(.2,.6,.4,1) both}
+.fog{animation:fog 9s ease-in-out infinite alternate}
+.fog.b{animation-duration:13s;animation-direction:alternate-reverse}
+.needle{transform-box:view-box;animation:needle 2.2s calc(var(--i)*-.7s) ease-in-out infinite alternate}
+.steam{animation:steam 3s calc(var(--i)*1s) ease-out infinite backwards}
+.frame{position:relative;display:inline-block;line-height:0;overflow:hidden;border-radius:12px;border:10px solid var(--navy);background:var(--navy);animation:settle 1s .6s var(--out) both}
+.frame::after{content:"";position:absolute;inset:-20% auto -20% -60%;width:36%;background:rgba(255,255,255,.45);transform:skewX(-18deg);animation:gleam 1.3s 1.5s ease-in-out both}
+.photo{display:block;border:8px solid var(--white);max-width:100%;max-height:calc(100vh - 430px);max-height:calc(100dvh - 430px)}
+.pic h1{font-size:22px;line-height:1.24}
+.pic .sky,.pic .mid{gap:12px}
+.pic .sea,.last .sea{height:40px}
+.pic .boat svg,.last .boat svg{width:36px;height:36px}
+.pic .boat,.last .boat{width:calc(100% - 36px)}
+.last .photo{max-height:calc(100vh - 344px);max-height:calc(100dvh - 344px)}
+.last .bunting{position:absolute;top:0;left:0;width:100%;z-index:-1}
+.last .mid{padding-top:20px}
+.last h1{font-size:28px}
+.last .sky,.last .deep{position:relative;z-index:51}
+.sign{display:block}
+
+/* Summary */
+.five{list-style:none;display:grid;gap:12px;padding:0}
+.five li{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;min-height:76px;background:var(--cream);color:var(--navy);border-radius:12px;padding:12px;line-height:1.28;animation:slide .6s calc(.2s + var(--i)*110ms) var(--out) both;--x:-80px}
+.five li:nth-child(even){--x:80px}
+.five svg{width:48px;height:48px}
+.sum .deep{padding-top:16px}
+
+/* Crossword */
+#app.xw{height:100vh;height:100dvh;min-height:0}
+#app.xw main{min-height:0}
+.scroll{flex:1;min-height:0;overflow-y:auto;position:relative;padding:4px var(--side) 40px;-webkit-overflow-scrolling:touch}
+.scroll h1{font-size:22px;margin-bottom:12px}
+.grid{--c:min(44px,calc((100vw - 40px)/8));display:grid;grid-template-columns:repeat(8,var(--c));grid-auto-rows:var(--c);margin-bottom:24px}
+.cell{position:relative;margin:0 -1px -1px 0;border:1.5px solid var(--navy);background:var(--white);font-size:23px;font-weight:600;line-height:1}
+.cell small{position:absolute;top:2px;left:3px;font-size:11px}
+.cell.word{background:#ffd9a8}
+.cell.good{background:var(--green);color:#fff;animation:flip .5s calc(var(--i,0)*80ms) ease-in-out both}
+.cell.good.word{background:#17623a}
+.cell.sel{z-index:1;background:var(--navy);color:#fff}
+.cell.sel span{display:inline-block;animation:puff .25s var(--out)}
+.card{background:var(--cream);border-radius:12px;padding:16px}
+.card h2{font-size:20px;font-weight:600;line-height:1.4}
+.clue+h2{margin-top:16px}
+.clue{display:flex;gap:12px;width:100%;text-align:left;padding:12px 0;min-height:48px;font-size:20px;line-height:1.3;border-top:1px solid rgba(15,37,71,.14)}
+.clue b{font-weight:600;min-width:24px;font-variant-numeric:tabular-nums}
+.clue.good{color:var(--green);text-decoration:line-through}
+.panel{position:relative;background:var(--navy);color:var(--cream);padding:8px 8px max(12px,env(safe-area-inset-bottom))}
+.panel::before{bottom:calc(100% - 1px);height:14px;pointer-events:none}
+.panel{overflow-x:clip}
+.now{padding:0 12px;min-height:56px}
+.now .where{display:block;margin:0;font-size:18px;color:var(--sun)}
+.now strong{font-size:22px;line-height:1.2;font-weight:600;display:block}
+.help{display:flex;gap:8px;padding:8px 0}
+.help button{flex:1;min-height:48px;border-radius:8px;font-size:18px;font-weight:600;background:var(--blue)}
+.help .next{background:var(--orange);font-size:20px;animation:pop .5s var(--out) both}
+.keys{display:grid;gap:8px;max-width:560px;margin:auto}
+.keys div{display:flex;justify-content:center;gap:4px}
+.keys button{flex:0 1 calc(10% - 3.6px);height:48px;border-radius:8px;background:var(--cream);color:var(--navy);font-size:23px;font-weight:600}
+.keys button:active{background:var(--orange);transform:translateY(-6px) scale(1.12)}
+.keys .del{flex-basis:calc(20% - 4px);font-size:18px}
+
+/* Spell the beer */
+.spell h1{font-size:22px;line-height:1.24}
+.beer{font:500 40px/1 Futura,"Avenir Next",sans-serif;margin:24px 0 12px;text-align:center}
+.slots,.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.slots button{height:80px;border-radius:12px;border:2px dashed var(--navy);font:500 40px/1 Futura,"Avenir Next",sans-serif}
+.slots button:not(:empty){border-style:solid;background:var(--cream);animation:right .4s var(--out)}
+.slots.good button{background:var(--green);color:#fff;opacity:1;animation:hop .7s calc(var(--i)*90ms) ease both}
+.slots button:nth-child(2){--i:1}.slots button:nth-child(3){--i:2}.slots button:nth-child(4){--i:3}.slots button:nth-child(5){--i:4}
+.tiles button{display:grid;justify-items:center;gap:12px;padding:20px 0;border-radius:12px;background:var(--cream);color:var(--navy);font-size:36px;font-weight:600;line-height:1;animation:rise .5s calc(.15s + var(--i)*70ms) var(--out) both}
+.tiles .flag{width:44px;height:44px}
+.tiles button:disabled{animation:none;opacity:.25}
+.two{display:flex;justify-content:space-between;gap:16px;min-height:48px;margin-top:8px}
+.two button{white-space:nowrap}
+
+dialog{border:0;border-radius:16px;padding:24px;width:min(340px,calc(100vw - 40px));background:var(--cream);color:var(--navy);text-align:center;font-size:22px}
+dialog[open]{animation:pop .35s var(--out)}
+dialog .next{margin:20px 0 8px}
+dialog::backdrop{background:rgba(15,37,71,.7)}
+.bit{position:fixed;left:0;top:0;width:10px;height:14px;z-index:50;pointer-events:none}
+
+.gulls{position:absolute;left:0;top:0;width:100%;z-index:-1;pointer-events:none}
+.ask .gulls,.spell .gulls,.sum .gulls,.last .gulls,.gift:has(.digital) .gulls{display:none}
+.far{position:absolute;left:0;bottom:16px;width:28px;height:28px;opacity:.75;animation:far 38s linear infinite}
+@keyframes far{from{transform:translateX(min(100vw,600px))}to{transform:translateX(-40px)}}
+@keyframes drift{to{transform:translateX(-120px)}}
+@keyframes sail{from{transform:translateX(var(--a))}}
+@keyframes rock{from{transform:rotate(-5deg)}to{transform:translateY(-3px) rotate(5deg)}}
+@keyframes turn{from{rotate:0deg}to{rotate:360deg}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes sway{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes sunrise{from{transform:translateY(130px)}}
+@keyframes enter{from{transform:translateX(-300px)}}
+@keyframes fly{from{transform:translate(-80px,20px)}to{transform:translate(470px,-24px)}}
+@keyframes lit{0%,60%{opacity:1}100%{opacity:.25}}
+@keyframes slide{from{opacity:0;transform:translateX(var(--x))}}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.94)}}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@keyframes right{40%{transform:scale(1.05)}}
+@keyframes hoist{from{transform:translateY(120px)}}
+@keyframes wave{from{transform:perspective(120px) rotateY(-24deg)}to{transform:perspective(120px) rotateY(24deg)}}
+@keyframes wipe{0%,18%{transform:none}100%{transform:translateX(101%)}}
+@keyframes drop{0%{opacity:0;transform:translateY(-300px);animation-timing-function:ease-in}10%{opacity:1}55%{transform:none;animation-timing-function:ease-out}72%{transform:translateY(-26px);animation-timing-function:ease-in}86%{transform:none;animation-timing-function:ease-out}93%{transform:translateY(-7px);animation-timing-function:ease-in}}
+@keyframes out{from{opacity:0;transform:translateY(90px) scale(.45)}60%{opacity:1}}
+@keyframes wiggle{0%,60%,100%{transform:none}66%,78%{transform:rotate(-3deg)}72%,84%{transform:rotate(3deg)}90%{transform:translateY(-8px)}}
+@keyframes squash{30%{transform:scale(1.08,.86)}60%{transform:scale(.96,1.06)}}
+@keyframes wake{from{opacity:0}}
+@keyframes belt{to{transform:translateX(64px)}}
+@keyframes fill{from{transform:scaleY(0)}}
+@keyframes puff{from{transform:scale(0)}}
+@keyframes bub{0%{opacity:0;transform:none}20%{opacity:.9}100%{opacity:0;transform:translateY(-84px)}}
+@keyframes cloth{from{transform:skewY(-5deg) scaleX(1)}to{transform:skewY(6deg) scaleX(.9)}}
+@keyframes roll{0%{transform:translate(-190px,14px)}88%{transform:none;opacity:1}100%{transform:translateY(9px);opacity:0}}
+@keyframes fog{from{transform:translateX(-36px)}to{transform:translateX(36px)}}
+@keyframes needle{from{transform:rotate(-60deg)}to{transform:rotate(50deg)}}
+@keyframes steam{0%{opacity:0;transform:none}25%{opacity:.8}100%{opacity:0;transform:translateY(-44px) scale(1.3)}}
+@keyframes settle{0%{opacity:0;transform:translateY(-40px) rotate(-5deg)}55%{opacity:1;transform:rotate(2deg)}}
+@keyframes gleam{from{left:-60%}to{left:130%}}
+@keyframes flip{0%{background:var(--white);color:var(--navy);transform:none}50%{transform:rotateX(90deg)}}
+@keyframes hop{40%{transform:translateY(-18px)}70%{transform:translateY(0)}85%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.wipe,.frame::after,.steam,.bub,.gulls,.far{display:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="ask">
+  <p>Start over from the beginning?</p>
+  <button class="next" id="keep">Keep playing</button>
+  <button class="plain" id="wipe">Start over</button>
+</dialog>
+<script>
+// First option is always the right one. They are shuffled on screen.
+const QUIZ = {
+  1: {name: 'Sailing', qs: [
+    ['Two sailboats meet on opposite tacks. Who has right of way?', 'Starboard tack', 'Port tack', 'The leeward boat', 'The faster boat'],
+    ['What is it called when you turn the stern through the wind?', 'Jibe', 'Tack', 'Heave to', 'Head up'],
+    ["Which team came back from 8-1 down to win the 2013 America's Cup on San Francisco Bay?", 'Oracle Team USA', 'Emirates Team New Zealand', 'Luna Rossa', 'Artemis Racing']]},
+  2: {name: 'Holland and Max', qs: [
+    ['Which dam closed off the Zuiderzee in 1932?', 'Afsluitdijk', 'Houtribdijk', 'Oosterscheldekering', 'Brouwersdam'],
+    ['What year was the Elfstedentocht last skated?', '1997', '1963', '1986', '2012'],
+    ['Where did Max Verstappen win his first F1 race, in 2016?', 'Spain', 'Austria', 'Belgium', 'Malaysia'],
+    ['At which track did Max win his first championship, in 2021?', 'Abu Dhabi', 'Zandvoort', 'Suzuka', 'Jeddah']]},
+  4: {name: 'Math', qs: [
+    ['You shoot 88 on a par 72. How many over?', '16', '14', '18', '26'],
+    ['You sail at 6 knots for 2.5 hours. How many nautical miles?', '15', '12', '14', '18'],
+    ['You birdie a par 3, par a par 4 and bogey a par 5. Total strokes?', '12', '11', '13', '14']]}
+};
+const GIFTS = [
+  "A dozen Pro V1s. They're on the way.",
+  'A box of hazy IPAs. Also on the way.',
+  "A digital photo frame for you and Mom. I'll send photos to it while I'm abroad.",
+  'A round at Presidio with the guys. You pick the day.',
+  "I'm working on getting you a tour of where they make Devil's Gulch."
+];
+// number, direction, row, column, answer, clue
+const WORDS = [
+  [2, 'Across', 1, 1, 'ORANGE', "The Dutch national team's color"],
+  [3, 'Across', 3, 1, 'TRACTOR', 'What I was playing on when I fell and ripped my face open'],
+  [6, 'Across', 6, 1, 'SUP', "What you text me when I'm at school"],
+  [9, 'Across', 9, 3, 'FRANK', 'Your middle name'],
+  [10, 'Across', 10, 0, 'POLE', "What I scraped the car on at Kate's house"],
+  [1, 'Down', 0, 1, 'BOTTLES', 'Water ____: what we never remember to fill up'],
+  [4, 'Down', 5, 5, 'BIGMAN', 'Your name in my phone, two words'],
+  [5, 'Down', 5, 7, 'PUMPKIN', 'The kind of patch we were at when I fell'],
+  [7, 'Down', 6, 3, 'PUFFER', 'What I caught on the boat this summer: ____ fish'],
+  [8, 'Down', 9, 1, 'FOG', 'What you always say is coming in over the mountains']
+].map(([num, dir, r, c, ans, clue]) => ({num, dir, ans, clue,
+  cells: [...ans].map((_, i) => dir === 'Across' ? r * 8 + c + i : (r + i) * 8 + c)}));
+const ANSWER = {};
+for (const w of WORDS) w.cells.forEach((k, i) => {
+  console.assert(!ANSWER[k] || ANSWER[k] === w.ans[i], 'crossword clash', w.ans);
+  ANSWER[k] = w.ans[i];
+});
+
+// The whole game is one list of screens, and progress is a position in it.
+const quiz = r => QUIZ[r].qs.map((q, n) => ({draw: drawQuestion, r, n}));
+const gift = r => ({draw: drawGift, r});
+const STEPS = [{draw: drawStart}, ...quiz(1), gift(1), ...quiz(2), gift(2), {draw: drawCrossword}, gift(3),
+  ...quiz(4), gift(4), {draw: drawSpell}, {draw: drawTour}, {draw: drawPhoto}, {draw: drawSummary}];
+
+const KEY = 'dad-gift', app = document.getElementById('app'), ask = document.getElementById('ask');
+const fresh = () => ({step: 0, grid: {}, word: 5, at: 0});
+let s = fresh();
+try {
+  const old = JSON.parse(localStorage.getItem(KEY));
+  if (old && STEPS[old.step]) s = {...s, ...old};
+} catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
+
+const $ = q => app.querySelector(q), $$ = q => [...app.querySelectorAll(q)];
+const shuffle = a => {
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+};
+const flag = l => `<i class="flag ${l}" aria-hidden="true"></i>`;
+
+// Moving parts
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const rise = (text, from = 0) => text.split(' ').map((w, i) => `<span class="w" style="--i:${from + i}">${w}</span>`).join(' ');
+const each = (n, f) => Array.from({length: n}, (_, i) => f(i)).join('');
+function confetti(n, frames, time, wait = 0) {
+  if (still.matches) return;
+  for (let i = 0; i < n; i++) {
+    const b = document.createElement('i');
+    b.className = 'bit';
+    b.style.background = ['#ae1c28', '#fffdf8', '#21468b', '#ff9a3d', '#ffc04d'][i % 5];
+    document.body.append(b);
+    b.animate(frames(), {duration: time * (.7 + Math.random() * .6), delay: Math.random() * wait, easing: 'cubic-bezier(.2,.7,.5,1)', fill: 'both'}).onfinish = () => b.remove();
+  }
+}
+function burst(el, n = 28) {
+  const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  confetti(n, () => {
+    const a = Math.random() * 6.3, d = 60 + Math.random() * 120, tx = Math.max(0, Math.min(innerWidth - 16, x + Math.cos(a) * d)), ty = y + Math.sin(a) * d;
+    return [{transform: `translate(${x}px,${y}px) scale(.3)`, opacity: 1}, {transform: `translate(${tx}px,${ty}px) rotate(${a * 90}deg)`, opacity: 1, offset: .5}, {transform: `translate(${tx}px,${ty + 90}px) rotate(${a * 200}deg)`, opacity: 0}];
+  }, 1100);
+}
+function rain() {
+  confetti(90, () => {
+    const x = Math.random() * (innerWidth - 16), a = Math.random() * 900;
+    return [{transform: `translate(${x}px,-24px)`}, {transform: `translate(${Math.max(0, Math.min(innerWidth - 16, x + a / 9 - 50))}px,${innerHeight + 24}px) rotate(${a}deg)`}];
+  }, 4200, 2600);
+}
+
+// Drawings
+const BOAT = `<path d="M31 4v44" stroke="#0f2547" stroke-width="2.5"/><path class="cloth" d="M32 4l13 4-13 4z" fill="#ae1c28"/>
+  <path d="M34 12v31h23Q53 24 34 12z" fill="#fff3df"/><path d="M28 10v33H9z" fill="#fffdf8"/>
+  <path d="M5 46h54l-2 5H7z" fill="#ae1c28"/><path d="M7 51h50l-3 4H10z" fill="#fffdf8"/><path d="M10 55h44q-4 7-10 7H20q-7 0-10-7z" fill="#21468b"/>`;
+const svg = (w, h, inner, cls = 'art') => `<svg class="${cls}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${inner}</svg>`;
+const bunting = () => `<svg class="bunting" viewBox="0 0 390 48" preserveAspectRatio="none" aria-hidden="true"><path d="M-6 0Q195 44 396 0" fill="none" stroke="#0f2547" stroke-width="2"/>${each(11, i => {
+  const x = 15 + i * 36, t = x / 390, y = 44 * 2 * t * (1 - t);
+  return `<path class="tri" style="--i:${i}" d="M${x - 13} ${y}h26l-13 25z" fill="${['#ae1c28', '#fffdf8', '#21468b', '#ffc04d'][i % 4]}"/>`;
+})}</svg>`;
+document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="shade" cx=".36" cy=".3" r=".75"><stop offset=".35" stop-color="#fffdf8" stop-opacity="0"/><stop offset="1" stop-color="#8d7a58" stop-opacity=".6"/></radialGradient>
+  <pattern id="dimple" width=".2" height=".2" patternContentUnits="objectBoundingBox"><circle cx=".05" cy=".05" r=".032" fill="#d9cdb6"/><circle cx=".15" cy=".15" r=".032" fill="#d9cdb6"/></pattern>
+  <linearGradient id="haze" x2="0" y2="1"><stop stop-color="#ffd976"/><stop offset="1" stop-color="#f2981d"/></linearGradient>
+  <linearGradient id="steel"><stop stop-color="#c9d3df"/><stop offset=".3" stop-color="#fffdf8"/><stop offset="1" stop-color="#9fb0c4"/></linearGradient>
+  <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#ff9a3d"/><stop offset="1" stop-color="#ffe2a6"/></linearGradient></defs></svg>`);
+const words = (x, y, size, fill, text) => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="middle" font-family="Futura,Avenir Next,sans-serif" font-weight="600">${text}</text>`;
+const ball = (x, y, r = 22, name = '') => ['#fffdf8', 'url(#dimple)', 'url(#shade)'].map(f => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`).join('') +
+  (name && words(x, y + r * .13, r * .42, '#0f2547', name));
+const glass = `<clipPath id="pint"><path d="M94 40h72l-9 146q-1 8-9 8h-36q-8 0-9-8z"/></clipPath>
+  <path d="M94 40h72l-9 146q-1 8-9 8h-36q-8 0-9-8z" fill="#fffdf8" opacity=".5"/>
+  <g clip-path="url(#pint)"><rect class="fill" x="90" y="62" width="80" height="136" fill="url(#haze)"/>${each(6, i => `<circle class="bub" style="--i:${i}" cx="${108 + i * 9}" cy="${182 - i % 3 * 10}" r="${2.5 + i % 2}" fill="#fff3df"/>`)}</g>
+  <path d="M94 40h72l-9 146q-1 8-9 8h-36q-8 0-9-8z" fill="none" stroke="#0f2547" stroke-width="5"/>
+  <g class="foam" fill="#fffdf8">${[[98, 56, 13], [114, 48, 15], [130, 44, 17], [147, 48, 15], [162, 56, 13], [120, 60, 13], [140, 60, 13]].map(([x, y, r], i) => `<circle style="--i:${i}" cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`;
+const can = (x, y, c, sky) => `<g transform="translate(${x} ${y})"><path d="M5 8L9 0h34l4 8z" fill="#c9d3df"/><rect y="7" width="52" height="96" rx="7" fill="${c}"/><rect y="22" width="52" height="62" fill="${sky}"/>
+  <circle cx="26" cy="47" r="14" fill="#fff3df"/><path d="M0 58q13-12 26 0t26 0v26H0z" fill="${c}"/><rect x="6" y="10" width="6" height="90" rx="3" fill="#fffdf8" opacity=".35"/></g>`;
+const tank = (x, i) => `<path d="M${x + 12} 140v38M${x + 56} 140v38" stroke="#0f2547" stroke-width="5"/><path d="M${x} 74q0-20 34-20t34 20v64l-22 24h-24l-22-24z" fill="url(#steel)" stroke="#0f2547" stroke-width="4"/><path d="M${x + 2} 132h64" stroke="#0f2547" stroke-width="3"/>
+  <circle cx="${x + 34}" cy="100" r="16" fill="#fffdf8" stroke="#0f2547" stroke-width="3"/><path class="needle" style="--i:${i};transform-origin:${x + 34}px 100px" d="M${x + 34} 100v-11" stroke="#ae1c28" stroke-width="3" stroke-linecap="round"/>
+  <circle class="steam" style="--i:${i};transform-box:fill-box;transform-origin:center" cx="${x + 34}" cy="48" r="8" fill="#fffdf8"/>`;
+const tree = (x, y, k) => `<path transform="translate(${x} ${y}) scale(${k})" d="M-3 0v-20q-26 2-22-10 2-9 14-8-2-14 12-14 15 0 13 13 14-2 14 8 0 12-25 10v21z" fill="#0f4a35"/>`;
+
+// The wrapped present, one paper per gift
+const PAPER = [['#1c4377', '#fff3df', '#ffc04d'], ['#fff3df', '#ffc04d', '#ae1c28'], ['#ae1c28', '#c93a45', '#fff3df'], ['#1f7a4a', '#3b9c63', '#fff3df'], ['#0f2547', '#21468b', '#ff9a3d']];
+const present = i => { const [paper, dot, bow] = PAPER[i]; return svg(240, 236, `<ellipse cx="120" cy="226" rx="104" ry="9" fill="#b34a00" opacity=".45"/>
+  <g class="box"><clipPath id="side"><rect x="28" y="98" width="184" height="126" rx="6"/></clipPath><g clip-path="url(#side)"><rect x="28" y="98" width="184" height="126" fill="${paper}"/>
+    ${each(24, n => `<circle cx="${42 + n % 6 * 32 + (n / 6 & 1) * 16}" cy="${120 + (n / 6 | 0) * 28}" r="5" fill="${dot}"/>`)}<rect x="106" y="98" width="28" height="126" fill="${bow}"/><rect x="28" y="98" width="184" height="10" fill="#0f2547" opacity=".2"/></g>
+  <g class="lid"><rect x="18" y="66" width="204" height="36" rx="6" fill="${paper}"/><rect x="106" y="66" width="28" height="36" fill="${bow}"/>
+    <g fill="${bow}" stroke="#0f2547" stroke-width="3" stroke-linejoin="round"><path d="M120 64Q58 72 54 38q0-26 26-20 28 8 40 46z"/><path d="M120 64q62 8 66-26 0-26-26-20-28 8-40 46z"/><rect x="106" y="46" width="28" height="22" rx="8"/></g></g></g>`); };
+
+const ART = [
+  () => svg(320, 222, `<path d="M36 70h248v90H36z" fill="#1c4377"/>${each(12, i => `<g class="drop" style="--i:${i}">${ball(70 + i % 4 * 60, 132 - (i >> 2) * 48, 29, 'Pro V1')}</g>`)}
+    <path d="M24 136h272l-10 80H34z" fill="#fffdf8"/><path d="M24 136h272l-2 16H26z" fill="#0f2547"/><path d="M36 206h248l-1 10H34z" fill="#ae1c28"/>${words(160, 192, 34, '#0f2547', 'Pro V1')}`),
+  () => svg(320, 222, `<path d="M8 96h184v60H8z" fill="#5c3410"/>${each(3, i => `<g class="drop" style="--i:${i * 2}">${can(18 + i * 56, 34, ['#0f2547', '#1f7a4a', '#ae1c28'][i], ['#ff9a3d', '#ffc04d', '#ffd976'][i])}</g>`)}
+    <path d="M2 104h196v112H2z" fill="#c98a4b"/><path d="M2 104h196v10H2z" fill="#a86d33"/><rect x="22" y="130" width="156" height="66" rx="4" fill="#fff3df"/>${words(100, 173, 27, '#0f2547', 'Hazy IPA')}
+    <g transform="translate(126 22)">${glass}</g>`),
+  () => `<div class="digital">${PHOTO}<p>New photo from Oli</p></div>`,
+  () => svg(320, 200, `<clipPath id="card"><rect width="320" height="200" rx="16"/></clipPath><g clip-path="url(#card)"><rect width="320" height="200" fill="url(#dusk)"/><circle class="sun" cx="160" cy="98" r="34" fill="#fffdf8" opacity=".85"/>
+    <g stroke="#b5391b" fill="none"><path d="M70 28v112M84 28v112M236 28v112M250 28v112" stroke-width="6"/><path d="M68 48h18M68 76h18M234 48h18M234 76h18" stroke-width="5"/><path d="M-20 104Q50 86 77 30Q160 160 243 30Q270 86 340 104M-20 116h360" stroke-width="4"/><path d="${each(17, i => { const x = 93 + i * 8.4, u = (x - 77) / 166; return `M${x} ${30 + 260 * u * (1 - u)}V116`; })}" stroke-width="1.5"/></g>
+    <g class="fog" fill="#fffdf8" opacity=".9"><ellipse cx="60" cy="128" rx="90" ry="16"/><ellipse cx="230" cy="134" rx="100" ry="14"/></g><g class="fog b" fill="#fff3df"><ellipse cx="140" cy="142" rx="120" ry="14"/><ellipse cx="310" cy="128" rx="60" ry="12"/></g>
+    <path d="M-10 160Q120 124 330 152V210H-10z" fill="#1f7a4a"/>${tree(28, 160, 1.3)}${tree(66, 156, .9)}${tree(294, 158, 1.2)}<path d="M60 178Q180 142 300 176Q190 204 60 178z" fill="#3b9c63"/><ellipse cx="226" cy="173" rx="11" ry="4" fill="#0f2547"/>
+    <path d="M226 173V74" stroke="#fffdf8" stroke-width="4"/><g class="cloth"><path d="M228 74h48v10h-48z" fill="#ae1c28"/><path d="M228 84h48v10h-48z" fill="#fffdf8"/><path d="M228 94h48v10h-48z" fill="#21468b"/></g><g class="roll">${ball(226, 166, 8)}</g></g>`),
+  () => svg(320, 222, `<clipPath id="belt"><rect y="120" width="320" height="102"/></clipPath><path d="M50 60V34h220v26M160 34v26" fill="none" stroke="#0f2547" stroke-width="5"/>${tank(16, 0)}${tank(126, 1)}${tank(236, 2)}
+    <rect x="58" y="4" width="204" height="40" rx="6" fill="#ae1c28" stroke="#0f2547" stroke-width="4"/>${words(160, 32, 24, '#fffdf8', "Devil's Gulch")}
+    <g clip-path="url(#belt)"><g class="belt">${each(8, i => `<g transform="translate(${i * 64 - 64} 142) scale(.6)">${can(0, 0, '#ae1c28', '#ffc04d')}</g>`)}</g></g>
+    <rect y="204" width="320" height="16" rx="8" fill="#0f2547"/>${each(10, i => `<circle cx="${16 + i * 32}" cy="212" r="4" fill="#c9d3df"/>`)}`),
+];
+const icon = inner => svg(48, 48, inner, '');
+const ICONS = [
+  icon(ball(24, 24, 20)),
+  icon(`<path d="M12 12h24l-3 32H15z" fill="#ffc04d" stroke="#0f2547" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="12" r="6" fill="#fffdf8" stroke="#0f2547" stroke-width="2"/><circle cx="32" cy="12" r="6" fill="#fffdf8" stroke="#0f2547" stroke-width="2"/><circle cx="24" cy="10" r="7" fill="#fffdf8" stroke="#0f2547" stroke-width="2"/>`),
+  icon(`<rect x="4" y="8" width="40" height="32" rx="4" fill="#0f2547"/><rect x="9" y="13" width="30" height="22" fill="#ffc04d"/><path d="M9 35l10-12 8 8 5-5 7 9z" fill="#1f7a4a"/>`),
+  icon(`<path d="M18 42V6" stroke="#0f2547" stroke-width="3" stroke-linecap="round"/><path class="cloth" d="M19 6l22 8-22 8z" fill="#ff7500"/><ellipse cx="20" cy="42" rx="17" ry="4" fill="#1f7a4a"/>`),
+  icon(`<path d="M10 14q0-8 14-8t14 8v18l-9 9H19l-9-9z" fill="#fffdf8" stroke="#0f2547" stroke-width="3"/><circle cx="24" cy="21" r="6" fill="#ff7500"/><path d="M15 38v7M33 38v7" stroke="#0f2547" stroke-width="3"/>`),
+];
+const house = (x, w, h, i) => { const y = 190 - h, s = w / 6; return `<path d="M${x} 192V${y}h${s}v-9h${s}v-9h${s * 2}v9h${s}v9h${s}V192z" fill="${i % 2 ? '#d95a00' : '#c24e00'}"/>` +
+  each(Math.floor(h / 26), r => each(2, c => `<rect ${(r + c + i) % 3 ? '' : 'class="lit"'} style="--i:${r + i}" x="${x + w * (.2 + c * .36)}" y="${y + 8 + r * 25}" width="${w * .22}" height="13" fill="#ffc04d"/>`)); };
+const HARBOR = `<circle class="sun" cx="196" cy="176" r="84" fill="#ffc04d"/>
+  <g class="houses">${[[4, 34, 74], [38, 30, 94], [68, 36, 66], [104, 28, 84]].map((a, i) => house(...a, i)).join('')}
+    <path d="M302 192l7-94h18l7 94z" fill="#c24e00"/><path d="M306 100q12-22 24 0z" fill="#0f2547"/><rect x="313" y="136" width="10" height="14" fill="#ffc04d"/><path d="M296 156h44" stroke="#0f2547" stroke-width="3"/>
+    <g class="blades">${each(4, i => `<g transform="rotate(${i * 90 + 20} 318 92)"><path d="M318 92V30" stroke="#0f2547" stroke-width="3"/><path d="M319 34h12v46h-12z" fill="#fff3df" stroke="#0f2547" stroke-width="2"/><path d="M319 49h12M319 64h12" stroke="#0f2547" stroke-width="1.5"/></g>`)}<circle cx="318" cy="92" r="5" fill="#0f2547"/></g></g>
+  <path d="M-900 190h2200v60H-900z" fill="#1c4377"/>
+  ${each(3, i => `<g class="gull" style="animation-delay:${-i * 9 - 3}s"><path d="M0 ${40 + i * 22}q7-9 13 0q6-9 13 0" fill="none" stroke="#0f2547" stroke-width="3" stroke-linecap="round"/></g>`)}
+  <g class="enter"><g class="rock"><svg x="128" y="76" width="146" height="146" viewBox="0 0 64 64">${BOAT}</svg></g></g>`;
+
+let was = s.step; // where the little boat sails from
+const sea = () => `<div class="sea" aria-hidden="true"><svg class="far" viewBox="0 0 28 28"><path d="M13 2v17H3zM15 6l9 13h-9z" fill="#fff3df"/><path d="M2 21h24l-4 6H6z" fill="#0f2547"/></svg>${s.step ? `<div class="boat" style="--a:${was / (STEPS.length - 1) * 100}%;--b:${s.step / (STEPS.length - 1) * 100}%"><svg viewBox="0 0 64 64">${BOAT}</svg></div>` : ''}</div>`;
+const GULLS = `<svg class="gulls" viewBox="0 0 400 160" aria-hidden="true">${each(3, i => `<g class="gull" style="animation-delay:${-i * 9 - 5}s"><path d="M0 ${24 + i * 44}q7-9 13 0q6-9 13 0" fill="none" stroke="#fff3df" stroke-width="3" stroke-linecap="round"/></g>`)}</svg>`;
+const scene = (sky, deep) => `<div class="sky">${GULLS}${sky}</div>${sea()}<div class="deep">${deep}</div>`;
+const RAYS = '<div class="rays" aria-hidden="true"></div>';
+const WIPE = `<div class="wipe" aria-hidden="true">${['#ae1c28', '#fffdf8', '#21468b'].map((c, i) => `<i style="--i:${i};background:${c}"></i>`).join('')}</div>`;
+
+function show() {
+  const step = STEPS[s.step];
+  app.className = '';
+  step.draw(step);
+  was = s.step;
+  save();
+  scrollTo(0, 0);
+  $('h1').tabIndex = -1;
+  $('h1').focus({preventScroll: true});
+}
+function next() { s.step++; s.q = s.spell = null; show(); }
+
+function page(html, cls = '') {
+  const won = STEPS[s.step].draw === drawGift && s.open === s.step,
+    got = STEPS.slice(0, s.step).filter(x => x.draw === drawGift).length + won;
+  app.innerHTML = (s.step ? `<header><div class="letters" role="img" aria-label="Letters so far: ${'GULC'.slice(0, got).split('').join(', ') || 'none'}">` +
+    [...'GULC'].map((l, i) => `<span${won && i === got - 1 ? ' class="new"' : ''}>${i < got ? flag(l) + l : '<i class="none"></i>'}</span>`).join('') +
+    '</div><button class="over">Start over</button></header>' : '') + `<main class="${cls}">${html}</main>`;
+  if (s.step) $('.over').onclick = () => ask.showModal();
+  if ($('.go')) $('.go').onclick = next;
+}
+document.getElementById('keep').onclick = () => ask.close();
+document.getElementById('wipe').onclick = () => { ask.close(); s = fresh(); show(); };
+
+function drawStart() {
+  page(`${RAYS}<div class="sky">${bunting()}<h1>${rise('Merry Christmas and happy birthday, Dad.')}</h1><p>Five rounds, five gifts.</p></div>
+    <div class="scene"><svg class="view" viewBox="0 0 390 222" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${HARBOR}</svg></div>
+    ${sea()}<div class="deep"><button class="next go">Start</button></div>`, 'start');
+}
+
+function drawQuestion({r, n}) {
+  const {name, qs} = QUIZ[r], [q, ...opts] = qs[n];
+  s.q ??= {order: shuffle([0, 1, 2, 3]), wrong: [], right: false};
+  page(RAYS + scene(`<p class="where">Round ${r}: ${name}, question ${n + 1} of ${qs.length}</p><h1>${rise(q)}</h1>`,
+    `<div class="opts">${s.q.order.map((i, at) => `<button class="opt" data-i="${i}" style="--i:${at}">${opts[i]}</button>`).join('')}</div>
+    <p class="say" role="status"></p><button class="next go" hidden>Next</button>`), 'ask');
+  const paint = () => {
+    const {wrong, right} = s.q, done = right || wrong.length > 1;
+    for (const b of $$('.opt')) {
+      const i = +b.dataset.i;
+      b.classList.toggle('no', wrong.includes(i));
+      b.classList.toggle('yes', done && i === 0);
+      b.disabled = done || wrong.includes(i);
+    }
+    $('.say').textContent = right ? "That's right." : done ? `The answer is ${opts[0]}.` : wrong.length ? 'Not that one. Try again.' : '';
+    $('.go').hidden = !done;
+    if (done) $('.go').scrollIntoView({block: 'nearest'});
+  };
+  for (const b of $$('.opt')) b.onclick = () => {
+    const i = +b.dataset.i;
+    if (i) s.q.wrong.push(i); else s.q.right = true;
+    save(); paint();
+    if (!i) burst(b, 56);
+  };
+  paint();
+}
+
+const PHOTO = '<div class="frame"><img class="photo" src="family.jpg" width="1206" height="1551" style="width:auto;height:auto" alt="Oli and Dad together"></div>';
+const NEXT = '<button class="next go">Next</button>';
+function drawPresent(i) {
+  page(RAYS + scene(`<div class="wrapped">${present(i)}</div><h1>${rise(`Gift ${i + 1} of 5`)}</h1>`, '<button class="next open">Open it</button>') + WIPE, 'gift');
+  const open = () => {
+    if (s.open === s.step) return;
+    s.open = s.step;
+    save();
+    $('main').classList.add('opening');
+    burst($('.wrapped'), 70);
+    setTimeout(show, still.matches ? 0 : 650);
+  };
+  $('.open').onclick = $('.wrapped').onclick = open;
+}
+function drawGift({r}) {
+  if (s.open !== s.step) return drawPresent(r - 1);
+  const l = 'GULC'[r - 1];
+  page(RAYS + scene(`${ART[r - 1]()}<h1>${rise(GIFTS[r - 1])}</h1>
+    <div class="won">${flag(l)}<span>You also get the letter <b>${l}</b>.</span></div>`, NEXT), r === 3 ? 'gift pic' : 'gift');
+}
+function drawTour() {
+  if (s.open !== s.step) return drawPresent(4);
+  page(RAYS + scene(`${ART[4]()}<h1>${rise(GIFTS[4])}</h1>`, NEXT), 'gift');
+}
+function drawPhoto() {
+  page(RAYS + scene(`${bunting()}<div class="mid">${PHOTO}<h1>${rise('Happy birthday, Big Man.')} <span class="sign">${rise('Love, Oli', 6)}</span></h1></div>`, NEXT), 'gift last');
+  rain();
+}
+function drawSummary() {
+  page(scene('<h1>Your five gifts</h1>', `<ol class="five">${GIFTS.map((g, i) => `<li style="--i:${i}">${ICONS[i]}<span>${g}</span></li>`).join('')}</ol>`), 'sum');
+}
+
+function drawCrossword() {
+  const solved = w => w.cells.every((k, i) => s.grid[k] === w.ans[i]);
+  const locked = k => WORDS.some(w => w.cells.includes(k) && solved(w));
+  const list = dir => `<h2>${dir}</h2>` + WORDS.map((w, i) => w.dir === dir ? `<button class="clue" data-w="${i}"><b>${w.num}</b><span>${w.clue}</span></button>` : '').join('');
+  app.className = 'xw';
+  page(`<div class="scroll"><h1>Round 3: Family crossword</h1><div class="grid">${Object.keys(ANSWER).map(k => {
+      const first = WORDS.find(w => w.cells[0] == k);
+      return `<button class="cell" data-k="${k}" style="grid-area:${(k >> 3) + 1}/${k % 8 + 1}">${first ? `<small>${first.num}</small>` : ''}<span></span></button>`;
+    }).join('')}</div><div class="card">${list('Across')}${list('Down')}</div></div>
+    <div class="panel"><div class="now" role="status"><span class="where"></span><strong></strong></div>
+      <div class="help"><button id="letter">Show a letter</button><button id="word">Show this word</button><button class="next" id="on" hidden></button></div>
+      <div class="keys">${['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'].map((row, i) => `<div>${[...row].map(l => `<button data-l="${l}">${l}</button>`).join('')}${i === 2 ? '<button class="del">Delete</button>' : ''}</div>`).join('')}</div></div>`);
+
+  let count = WORDS.filter(solved).length;
+  const pick = (w, at) => {
+    s.word = w;
+    const {cells} = WORDS[w], gap = cells.findIndex(k => !s.grid[k]);
+    // Start at the first letter if everything before the gap is already green, so typing the whole word works.
+    s.at = at ?? (gap < 0 || cells.slice(0, gap).every(locked) ? 0 : gap);
+    paint();
+  };
+  const paint = () => {
+    const w = WORDS[s.word], sel = w.cells[s.at], all = WORDS.every(solved), ok = solved(w);
+    for (const b of $$('.cell')) {
+      const k = +b.dataset.k, l = s.grid[k] || '';
+      b.querySelector('span').textContent = l;
+      b.classList.toggle('word', w.cells.includes(k));
+      b.classList.toggle('sel', k === sel);
+      if (locked(k) && !b.classList.contains('good')) b.style.setProperty('--i', Math.max(0, w.cells.indexOf(k)));
+      b.classList.toggle('good', locked(k));
+      b.ariaLabel = `Row ${(k >> 3) + 1}, column ${k % 8 + 1}, ${l || 'empty'}`;
+    }
+    for (const b of $$('.clue')) b.classList.toggle('good', solved(WORDS[b.dataset.w]));
+    $('.now .where').textContent = all ? '' : `${w.num} ${w.dir}, ${w.ans.length} letters`;
+    $('.now strong').textContent = all ? 'You finished the crossword.' : w.clue;
+    $('#letter').hidden = $('#word').hidden = ok || all;
+    $('#on').hidden = !ok && !all;
+    $('#on').textContent = all ? 'Next' : 'Next clue';
+    $('.keys').hidden = all;
+    // Keep the whole word in view, or just the selected square if the word is too tall.
+    const box = $('.scroll'), cell = k => $(`.cell[data-k="${k}"]`);
+    let top = cell(w.cells[0]).offsetTop, end = cell(w.cells.at(-1)), bottom = end.offsetTop + end.offsetHeight;
+    if (bottom - top > box.clientHeight) { top = cell(sel).offsetTop; bottom = top + end.offsetHeight; }
+    if (top < box.scrollTop || bottom > box.scrollTop + box.clientHeight)
+      box.scrollTop = Math.max(0, (top + bottom - box.clientHeight) / 2);
+    const now = WORDS.filter(solved).length;
+    if (now > count) all ? rain() : burst(cell(sel));
+    count = now;
+    save();
+  };
+  const type = l => {
+    const {cells} = WORDS[s.word];
+    if (solved(WORDS[s.word])) return;
+    // Squares from a finished word stay put. Typing their letter just steps past them.
+    if (locked(cells[s.at]) && s.grid[cells[s.at]] !== l) {
+      const open = cells.findIndex((k, i) => i > s.at && !locked(k));
+      if (open < 0) return;
+      s.at = open;
+    }
+    s.grid[cells[s.at]] = l;
+    s.at = Math.min(s.at + 1, cells.length - 1);
+    paint();
+  };
+  const reveal = i => { const w = WORDS[s.word]; s.grid[w.cells[i]] = w.ans[i]; };
+
+  $('.grid').onclick = e => {
+    const b = e.target.closest('.cell');
+    if (!b) return;
+    const k = +b.dataset.k, here = WORDS.flatMap((w, i) => w.cells.includes(k) ? [i] : []);
+    // Tapping a crossing inside the current word switches direction.
+    const w = here.includes(s.word) ? here.find(i => i !== s.word) ?? s.word
+      : here.find(i => WORDS[i].dir === WORDS[s.word].dir) ?? here[0];
+    pick(w, WORDS[w].cells.indexOf(k));
+  };
+  for (const b of $$('.clue')) b.onclick = () => pick(+b.dataset.w);
+  for (const b of $$('.keys [data-l]')) b.onclick = () => type(b.dataset.l);
+  $('.del').onclick = () => {
+    const {cells} = WORDS[s.word];
+    if (!s.grid[cells[s.at]] || locked(cells[s.at])) s.at = Math.max(s.at - 1, 0);
+    if (!locked(cells[s.at])) delete s.grid[cells[s.at]];
+    paint();
+  };
+  $('#letter').onclick = () => {
+    const w = WORDS[s.word], bad = i => s.grid[w.cells[i]] !== w.ans[i];
+    const i = bad(s.at) ? s.at : w.cells.findIndex((_, i) => bad(i));
+    reveal(i);
+    s.at = Math.min(i + 1, w.cells.length - 1);
+    paint();
+  };
+  $('#word').onclick = () => { WORDS[s.word].cells.forEach((_, i) => reveal(i)); paint(); };
+  $('#on').onclick = () => {
+    if (WORDS.every(solved)) return next();
+    let i = s.word;
+    do i = (i + 1) % WORDS.length; while (solved(WORDS[i]));
+    pick(i);
+  };
+  paint();
+}
+
+function drawSpell() {
+  if (!s.spell) {
+    s.spell = {order: [...'GULCH'], put: [], misses: 0};
+    while (s.spell.order.join('') === 'GULCH') shuffle(s.spell.order);
+  }
+  const p = s.spell;
+  page(RAYS + scene(`<p class="where">Round 5: Spell the beer</p>
+    <h1>${rise('You have G, U, L and C. Here is an H. Tap the letters in order.')}</h1>
+    <p class="beer">Devil's</p><div class="slots">${'<button></button>'.repeat(5)}</div>`,
+    `<p class="say" role="status"></p>
+    <div class="tiles">${p.order.map((l, i) => `<button data-l="${l}" style="--i:${i}">${flag(l)}${l}</button>`).join('')}</div>
+    <div class="two"><button class="plain" id="clear">Clear</button><button class="plain" id="tell">Show the answer</button></div>
+    <button class="next go" hidden>Next</button>`), 'spell');
+  const paint = () => {
+    const full = p.put.length === 5, ok = p.put.join('') === 'GULCH';
+    $$('.slots button').forEach((b, i) => {
+      b.textContent = p.put[i] || '';
+      b.disabled = ok || !p.put[i];
+      b.ariaLabel = p.put[i] ? `Take back ${p.put[i]}` : 'Empty';
+      b.onclick = () => { p.put.splice(i, 1); save(); paint(); };
+    });
+    if (ok && !$('.slots').classList.contains('good')) burst($('.slots'), 60);
+    $('.slots').classList.toggle('good', ok);
+    for (const b of $$('.tiles button')) b.disabled = p.put.includes(b.dataset.l);
+    $('.say').textContent = ok ? "That's right." : full ? 'Not quite. Tap a letter to take it back.' : '';
+    $('.tiles').hidden = ok;
+    $('#clear').hidden = ok || !p.put.length;
+    $('#tell').hidden = ok || p.misses < 2;
+    $('.go').hidden = !ok;
+  };
+  for (const b of $$('.tiles button')) b.onclick = () => {
+    p.put.push(b.dataset.l);
+    if (p.put.length === 5 && p.put.join('') !== 'GULCH') p.misses++;
+    save(); paint();
+  };
+  $('#clear').onclick = () => { p.put = []; save(); paint(); };
+  $('#tell').onclick = () => { p.put = [...'GULCH']; save(); paint(); };
+  paint();
+}
+
+new Image().src = 'family.jpg';
+show();
+</script>
+</body>
+</html>
